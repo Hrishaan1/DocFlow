@@ -1,38 +1,513 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <base target="_top" />
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        padding: 12px;
-      }
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-      h2 {
-        margin-top: 0;
-      }
+    body {
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      background-color: #f8f9fa;
+      padding: 16px;
+      font-size: 13px;
+      color: #202124;
+    }
 
-      button {
-        width: 100%;
-        padding: 10px;
-        margin-top: 8px;
-        font-size: 14px;
-        cursor: pointer;
-      }
-    </style>
-  </head>
-  <body>
-    <h2>DocFlow</h2>
-    <p>Quick formatting tools</p>
+    .container {
+      max-width: 280px;
+      margin: 0 auto;
+    }
 
-    <button onclick="formatAsHeading()">
-      Format Selection as Heading
-    </button>
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 24px;
+    }
 
-    <script>
-      function formatAsHeading() {
-        google.script.run.formatSelectionAsHeading();
+    .logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      margin-right: 12px;
+    }
+
+    .title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    button {
+      padding: 10px 12px;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .btn-primary {
+      background-color: #1f2937;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #111827;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary:active {
+      background-color: #0f172a;
+    }
+
+    .btn-secondary {
+      background-color: #e5e7eb;
+      color: #202124;
+    }
+
+    .btn-secondary:hover {
+      background-color: #d1d5db;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-secondary:active {
+      background-color: #9ca3af;
+    }
+
+    .btn-small {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #5f6368;
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #202124;
+      background-color: white;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    select:hover {
+      border-color: #bdc1c6;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #1f2937;
+      box-shadow: 0 0 0 2px rgba(31, 41, 55, 0.1);
+    }
+
+    .alert {
+      padding: 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background-color: #dcfce7;
+      color: #15803d;
+      border-left: 3px solid #22c55e;
+    }
+
+    .alert-error {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border-left: 3px solid #ef4444;
+    }
+
+    .stats {
+      background-color: white;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .stat-label {
+      color: #5f6368;
+    }
+
+    .stat-value {
+      font-weight: 500;
+      color: #202124;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: #dadce0;
+      margin: 12px 0;
+    }
+
+    .info-text {
+      font-size: 11px;
+      color: #5f6368;
+      line-height: 1.4;
+      padding: 8px;
+      background-color: #f3f4f6;
+      border-left: 2px solid #d1d5db;
+      border-radius: 2px;
+      margin-top: 8px;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 8px;
+      color: #5f6368;
+      font-size: 12px;
+    }
+
+    .loading.show {
+      display: block;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid #e5e7eb;
+      border-top-color: #1f2937;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
       }
-    </script>
-  </body>
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">D</div>
+      <div class="title">DocFlow</div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div id="alert" class="alert"></div>
+
+    <!-- Heading Selection -->
+    <div class="section">
+      <div class="section-title">Format Options</div>
+      <div class="form-group">
+        <label for="headingLevel">Heading Level:</label>
+        <select id="headingLevel">
+          <option value="HEADING1">Heading 1</option>
+          <option value="HEADING2" selected>Heading 2</option>
+          <option value="HEADING3">Heading 3</option>
+          <option value="HEADING4">Heading 4</option>
+          <option value="HEADING5">Heading 5</option>
+          <option value="HEADING6">Heading 6</option>
+          <option value="NORMAL">Normal Text</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Formatting Actions -->
+    <div class="section">
+      <div class="section-title">Actions</div>
+      <div class="button-group">
+        <button class="btn-primary" id="formatSelection">
+          Format Selection as Heading
+        </button>
+        <button class="btn-primary" id="formatLast">
+          Format Last Paragraph
+        </button>
+        <button class="btn-secondary" id="clearFormatting">
+          Clear Heading Format
+        </button>
+      </div>
+      <div class="info-text">
+        Select text in your document to use these actions.
+      </div>
+    </div>
+
+    <!-- Document-Wide Formatting -->
+    <div class="section">
+      <div class="section-title">Full Document</div>
+      <div class="button-group">
+        <button class="btn-secondary" id="autoFormat">
+          Auto-Format Document
+        </button>
+      </div>
+      <div class="info-text">
+        Applies automatic formatting rules (e.g., lines ending with ":" become headings).
+      </div>
+    </div>
+
+    <!-- Document Statistics -->
+    <div class="section">
+      <div class="section-title">Document Stats</div>
+      <div class="stats">
+        <div class="stat-row">
+          <span class="stat-label">Paragraphs:</span>
+          <span class="stat-value" id="statParagraphs">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Headings:</span>
+          <span class="stat-value" id="statHeadings">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">List Items:</span>
+          <span class="stat-value" id="statListItems">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Words:</span>
+          <span class="stat-value" id="statWords">0</span>
+        </div>
+        <div class="divider"></div>
+        <div class="stat-row">
+          <span class="stat-label">Total Elements:</span>
+          <span class="stat-value" id="statTotal">0</span>
+        </div>
+        <button class="btn-secondary btn-small" id="refreshStats" style="width: 100%; margin-top: 8px;">
+          Refresh Stats
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="loading" id="loading">
+      <span class="spinner"></span>Processing...
+    </div>
+  </div>
+
+  <script>
+    // UI State Management
+    const state = {
+      isLoading: false
+    };
+
+    /**
+     * Shows an alert message in the sidebar.
+     * @param {string} message - The message to display
+     * @param {string} [type='error'] - Alert type: 'success' or 'error'
+     * @param {number} [duration=3000] - Duration in milliseconds (0 = permanent)
+     */
+    function showAlert(message, type, duration) {
+      type = type || 'error';
+      duration = duration !== undefined ? duration : 3000;
+
+      const alertEl = document.getElementById('alert');
+      alertEl.textContent = message;
+      alertEl.className = 'alert show alert-' + type;
+
+      if (duration > 0) {
+        setTimeout(function() {
+          alertEl.classList.remove('show');
+        }, duration);
+      }
+    }
+
+    /**
+     * Toggles the loading indicator.
+     */
+    function setLoading(isLoading) {
+      state.isLoading = isLoading;
+      const loadingEl = document.getElementById('loading');
+      if (isLoading) {
+        loadingEl.classList.add('show');
+      } else {
+        loadingEl.classList.remove('show');
+      }
+    }
+
+    /**
+     * Refreshes document statistics from the backend.
+     */
+    function refreshStats() {
+      setLoading(true);
+      google.script.run
+        .withSuccessHandler(function(stats) {
+          setLoading(false);
+          document.getElementById('statParagraphs').textContent = stats.paragraphs;
+          document.getElementById('statHeadings').textContent = stats.headings;
+          document.getElementById('statListItems').textContent = stats.listItems;
+          document.getElementById('statWords').textContent = stats.words;
+          document.getElementById('statTotal').textContent = stats.total;
+        })
+        .withFailureHandler(function(error) {
+          setLoading(false);
+          showAlert('Failed to load stats: ' + error, 'error');
+        })
+        .getDocumentStats();
+    }
+
+    /**
+     * Handles "Format Selection as Heading" button click.
+     */
+    document.getElementById('formatSelection').addEventListener('click', function() {
+      setLoading(true);
+      const headingLevel = document.getElementById('headingLevel').value;
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          setLoading(false);
+          if (result.success) {
+            showAlert(result.message, 'success', 3000);
+            setTimeout(refreshStats, 500);
+          } else {
+            showAlert(result.message, 'error', 3000);
+          }
+        })
+        .withFailureHandler(function(error) {
+          setLoading(false);
+          showAlert('Error: ' + error, 'error');
+        })
+        .formatSelectionAsHeading(google.script.run.getHeadingEnum(headingLevel));
+    });
+
+    /**
+     * Handles "Format Last Paragraph as Heading" button click.
+     */
+    document.getElementById('formatLast').addEventListener('click', function() {
+      setLoading(true);
+      const headingLevel = document.getElementById('headingLevel').value;
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          setLoading(false);
+          if (result.success) {
+            showAlert(result.message, 'success', 3000);
+            setTimeout(refreshStats, 500);
+          } else {
+            showAlert(result.message, 'error', 3000);
+          }
+        })
+        .withFailureHandler(function(error) {
+          setLoading(false);
+          showAlert('Error: ' + error, 'error');
+        })
+        .formatLastParagraphAsHeading(google.script.run.getHeadingEnum(headingLevel));
+    });
+
+    /**
+     * Handles "Clear Heading Format" button click.
+     */
+    document.getElementById('clearFormatting').addEventListener('click', function() {
+      setLoading(true);
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          setLoading(false);
+          if (result.success) {
+            showAlert(result.message, 'success', 3000);
+            setTimeout(refreshStats, 500);
+          } else {
+            showAlert(result.message, 'error', 3000);
+          }
+        })
+        .withFailureHandler(function(error) {
+          setLoading(false);
+          showAlert('Error: ' + error, 'error');
+        })
+        .clearHeadingFormatting();
+    });
+
+    /**
+     * Handles "Auto-Format Document" button click.
+     */
+    document.getElementById('autoFormat').addEventListener('click', function() {
+      setLoading(true);
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          setLoading(false);
+          if (result.success) {
+            const countMsg = result.count > 0
+              ? result.message
+              : 'No paragraphs matched auto-format rules.';
+            showAlert(countMsg, 'success', 4000);
+            setTimeout(refreshStats, 500);
+          } else {
+            showAlert(result.message, 'error', 3000);
+          }
+        })
+        .withFailureHandler(function(error) {
+          setLoading(false);
+          showAlert('Error: ' + error, 'error');
+        })
+        .formatEntireDocument();
+    });
+
+    /**
+     * Handles "Refresh Stats" button click.
+     */
+    document.getElementById('refreshStats').addEventListener('click', refreshStats);
+
+    /**
+     * Initialize the sidebar on load.
+     */
+    document.addEventListener('DOMContentLoaded', function() {
+      refreshStats();
+    });
+  </script>
+</body>
 </html>
