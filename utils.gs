@@ -99,3 +99,58 @@ function getAvailableHeadings() {
     { name: 'Normal Text', value: 'NORMAL' }
   ];
 }
+
+function getFormattingRules() {
+  const scriptProperties = PropertiesService.getDocumentProperties();
+  const rulesJson = scriptProperties.getProperty('formattingRules') || '[]';
+  try {
+    return JSON.parse(rulesJson);
+  } catch (e) {
+    logMessage('Error parsing formatting rules: ' + e.toString(), 'WARN');
+    return [];
+  }
+}
+
+function setFormattingRules(rules) {
+  const scriptProperties = PropertiesService.getDocumentProperties();
+  scriptProperties.setProperty('formattingRules', JSON.stringify(rules));
+  logMessage('Formatting rules updated: ' + rules.length + ' rule(s)', 'INFO');
+  return { success: true, message: 'Rules saved!' };
+}
+
+function addFormattingRule(endsWith, headingLevel) {
+  if (!endsWith || endsWith.length === 0) {
+    return { success: false, message: 'Character cannot be empty' };
+  }
+  if (!isValidHeadingLevel(headingLevel)) {
+    return { success: false, message: 'Invalid heading level' };
+  }
+  const rules = getFormattingRules();
+  rules.push({
+    endsWith: endsWith,
+    headingLevel: headingLevel,
+    createdAt: new Date().toISOString()
+  });
+  return setFormattingRules(rules);
+}
+
+function removeFormattingRule(index) {
+  const rules = getFormattingRules();
+  if (index < 0 || index >= rules.length) {
+    return { success: false, message: 'Rule index out of range' };
+  }
+  rules.splice(index, 1);
+  return setFormattingRules(rules);
+}
+
+function getPeriodicFormattingEnabled() {
+  const scriptProperties = PropertiesService.getDocumentProperties();
+  return scriptProperties.getProperty('periodicFormattingEnabled') === 'true';
+}
+
+function setPeriodicFormattingEnabled(enabled) {
+  const scriptProperties = PropertiesService.getDocumentProperties();
+  scriptProperties.setProperty('periodicFormattingEnabled', enabled ? 'true' : 'false');
+  logMessage('Periodic formatting ' + (enabled ? 'enabled' : 'disabled'), 'INFO');
+  return { success: true };
+}

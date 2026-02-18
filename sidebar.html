@@ -20,7 +20,7 @@
     }
 
     .container {
-      max-width: 280px;
+      max-width: 300px;
       margin: 0 auto;
     }
 
@@ -63,6 +63,43 @@
       margin-bottom: 12px;
     }
 
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #5f6368;
+      margin-bottom: 6px;
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #202124;
+      background-color: white;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    select:hover,
+    input[type="text"]:hover {
+      border-color: #bdc1c6;
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #1f2937;
+      box-shadow: 0 0 0 2px rgba(31, 41, 55, 0.1);
+    }
+
     .button-group {
       display: flex;
       flex-direction: column;
@@ -77,7 +114,6 @@
       font-weight: 500;
       cursor: pointer;
       transition: all 0.2s ease;
-      text-align: left;
     }
 
     .btn-primary {
@@ -90,10 +126,6 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    .btn-primary:active {
-      background-color: #0f172a;
-    }
-
     .btn-secondary {
       background-color: #e5e7eb;
       color: #202124;
@@ -104,47 +136,9 @@
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
 
-    .btn-secondary:active {
-      background-color: #9ca3af;
-    }
-
     .btn-small {
       padding: 8px 10px;
       font-size: 12px;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 500;
-      color: #5f6368;
-      margin-bottom: 6px;
-    }
-
-    select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #dadce0;
-      border-radius: 4px;
-      font-size: 13px;
-      color: #202124;
-      background-color: white;
-      cursor: pointer;
-      transition: border-color 0.2s ease;
-    }
-
-    select:hover {
-      border-color: #bdc1c6;
-    }
-
-    select:focus {
-      outline: none;
-      border-color: #1f2937;
-      box-shadow: 0 0 0 2px rgba(31, 41, 55, 0.1);
     }
 
     .alert {
@@ -169,6 +163,17 @@
       background-color: #fee2e2;
       color: #991b1b;
       border-left: 3px solid #ef4444;
+    }
+
+    .info-text {
+      font-size: 11px;
+      color: #5f6368;
+      line-height: 1.4;
+      padding: 8px;
+      background-color: #f3f4f6;
+      border-left: 2px solid #d1d5db;
+      border-radius: 2px;
+      margin-top: 8px;
     }
 
     .stats {
@@ -200,15 +205,33 @@
       margin: 12px 0;
     }
 
-    .info-text {
-      font-size: 11px;
-      color: #5f6368;
-      line-height: 1.4;
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .checkbox-group label {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .rules-list-item {
       padding: 8px;
-      background-color: #f3f4f6;
-      border-left: 2px solid #d1d5db;
-      border-radius: 2px;
-      margin-top: 8px;
+      margin: 4px 0;
+      background: #f3f4f6;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
     }
 
     .loading {
@@ -217,10 +240,6 @@
       padding: 8px;
       color: #5f6368;
       font-size: 12px;
-    }
-
-    .loading.show {
-      display: block;
     }
 
     .spinner {
@@ -242,18 +261,16 @@
     }
   </style>
 </head>
+
 <body>
   <div class="container">
-    <!-- Header -->
     <div class="header">
       <div class="logo">D</div>
       <div class="title">DocFlow</div>
     </div>
 
-    <!-- Alert Messages -->
     <div id="alert" class="alert"></div>
 
-    <!-- Heading Selection -->
     <div class="section">
       <div class="section-title">Format Options</div>
       <div class="form-group">
@@ -270,39 +287,55 @@
       </div>
     </div>
 
-    <!-- Formatting Actions -->
     <div class="section">
       <div class="section-title">Actions</div>
       <div class="button-group">
-        <button class="btn-primary" id="formatSelection">
-          Format Selection as Heading
-        </button>
-        <button class="btn-primary" id="formatLast">
-          Format Last Paragraph
-        </button>
-        <button class="btn-secondary" id="clearFormatting">
-          Clear Heading Format
-        </button>
+        <button class="btn-primary" id="formatSelection">Format Selection as Heading</button>
+        <button class="btn-primary" id="formatLast">Format Last Paragraph</button>
+        <button class="btn-secondary" id="clearFormatting">Clear Heading Format</button>
       </div>
-      <div class="info-text">
-        Select text in your document to use these actions.
-      </div>
+      <div class="info-text">Select text in your document to use these actions.</div>
     </div>
 
-    <!-- Document-Wide Formatting -->
     <div class="section">
       <div class="section-title">Full Document</div>
       <div class="button-group">
-        <button class="btn-secondary" id="autoFormat">
-          Auto-Format Document
-        </button>
+        <button class="btn-secondary" id="autoFormat">Auto-Format Document</button>
       </div>
-      <div class="info-text">
-        Applies automatic formatting rules (e.g., lines ending with ":" become headings).
-      </div>
+      <div class="info-text">Applies automatic formatting rules based on your custom rules.</div>
     </div>
 
-    <!-- Document Statistics -->
+    <div class="section">
+      <div class="section-title">Custom Rules</div>
+      <div class="form-group">
+        <label for="ruleCharacter">Ends with character:</label>
+        <input type="text" id="ruleCharacter" maxlength="1" placeholder=":">
+      </div>
+      <div class="form-group">
+        <label for="ruleHeading">Apply heading:</label>
+        <select id="ruleHeading">
+          <option value="HEADING1">Heading 1</option>
+          <option value="HEADING2" selected>Heading 2</option>
+          <option value="HEADING3">Heading 3</option>
+          <option value="HEADING4">Heading 4</option>
+          <option value="HEADING5">Heading 5</option>
+          <option value="HEADING6">Heading 6</option>
+          <option value="NORMAL">Normal Text</option>
+        </select>
+      </div>
+      <button class="btn-secondary" id="addRule" style="width: 100%; margin-bottom: 8px;">Add Rule</button>
+      <div id="rulesList"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Auto-Formatting Schedule</div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="periodicToggle">
+        <label for="periodicToggle">Enable periodic formatting</label>
+      </div>
+      <div class="info-text">Automatically format your document every 2 minutes using your custom rules.</div>
+    </div>
+
     <div class="section">
       <div class="section-title">Document Stats</div>
       <div class="stats">
@@ -327,38 +360,24 @@
           <span class="stat-label">Total Elements:</span>
           <span class="stat-value" id="statTotal">0</span>
         </div>
-        <button class="btn-secondary btn-small" id="refreshStats" style="width: 100%; margin-top: 8px;">
-          Refresh Stats
-        </button>
+        <button class="btn-secondary btn-small" id="refreshStats" style="width: 100%; margin-top: 8px;">Refresh Stats</button>
       </div>
     </div>
 
-    <!-- Loading Indicator -->
     <div class="loading" id="loading">
       <span class="spinner"></span>Processing...
     </div>
   </div>
 
   <script>
-    // UI State Management
-    const state = {
-      isLoading: false
-    };
+    const state = { isLoading: false };
 
-    /**
-     * Shows an alert message in the sidebar.
-     * @param {string} message - The message to display
-     * @param {string} [type='error'] - Alert type: 'success' or 'error'
-     * @param {number} [duration=3000] - Duration in milliseconds (0 = permanent)
-     */
     function showAlert(message, type, duration) {
       type = type || 'error';
       duration = duration !== undefined ? duration : 3000;
-
       const alertEl = document.getElementById('alert');
       alertEl.textContent = message;
       alertEl.className = 'alert show alert-' + type;
-
       if (duration > 0) {
         setTimeout(function() {
           alertEl.classList.remove('show');
@@ -366,22 +385,12 @@
       }
     }
 
-    /**
-     * Toggles the loading indicator.
-     */
     function setLoading(isLoading) {
       state.isLoading = isLoading;
       const loadingEl = document.getElementById('loading');
-      if (isLoading) {
-        loadingEl.classList.add('show');
-      } else {
-        loadingEl.classList.remove('show');
-      }
+      loadingEl.style.display = isLoading ? 'block' : 'none';
     }
 
-    /**
-     * Refreshes document statistics from the backend.
-     */
     function refreshStats() {
       setLoading(true);
       google.script.run
@@ -400,13 +409,44 @@
         .getDocumentStats();
     }
 
-    /**
-     * Handles "Format Selection as Heading" button click.
-     */
+    function loadRules() {
+      google.script.run
+        .withSuccessHandler(function(rules) {
+          const rulesList = document.getElementById('rulesList');
+          rulesList.innerHTML = '';
+          if (rules.length === 0) {
+            rulesList.innerHTML = '<div style="color: #5f6368; padding: 8px;">No custom rules yet</div>';
+            return;
+          }
+          rules.forEach(function(rule, idx) {
+            const ruleEl = document.createElement('div');
+            ruleEl.className = 'rules-list-item';
+            ruleEl.innerHTML = '<span>\'' + rule.endsWith + '\' → ' + rule.headingLevel + '</span><button class="btn-secondary btn-small">Remove</button>';
+            ruleEl.querySelector('button').addEventListener('click', function() {
+              google.script.run
+                .withSuccessHandler(function() {
+                  showAlert('Rule removed', 'success', 2000);
+                  loadRules();
+                })
+                .removeFormattingRule(idx);
+            });
+            rulesList.appendChild(ruleEl);
+          });
+        })
+        .getFormattingRules();
+    }
+
+    function loadPeriodicStatus() {
+      google.script.run
+        .withSuccessHandler(function(enabled) {
+          document.getElementById('periodicToggle').checked = enabled;
+        })
+        .getPeriodicFormattingEnabled();
+    }
+
     document.getElementById('formatSelection').addEventListener('click', function() {
       setLoading(true);
       const headingLevel = document.getElementById('headingLevel').value;
-
       google.script.run
         .withSuccessHandler(function(result) {
           setLoading(false);
@@ -424,13 +464,9 @@
         .formatSelectionAsHeading(google.script.run.getHeadingEnum(headingLevel));
     });
 
-    /**
-     * Handles "Format Last Paragraph as Heading" button click.
-     */
     document.getElementById('formatLast').addEventListener('click', function() {
       setLoading(true);
       const headingLevel = document.getElementById('headingLevel').value;
-
       google.script.run
         .withSuccessHandler(function(result) {
           setLoading(false);
@@ -448,12 +484,8 @@
         .formatLastParagraphAsHeading(google.script.run.getHeadingEnum(headingLevel));
     });
 
-    /**
-     * Handles "Clear Heading Format" button click.
-     */
     document.getElementById('clearFormatting').addEventListener('click', function() {
       setLoading(true);
-
       google.script.run
         .withSuccessHandler(function(result) {
           setLoading(false);
@@ -471,20 +503,14 @@
         .clearHeadingFormatting();
     });
 
-    /**
-     * Handles "Auto-Format Document" button click.
-     */
     document.getElementById('autoFormat').addEventListener('click', function() {
       setLoading(true);
-
       google.script.run
         .withSuccessHandler(function(result) {
           setLoading(false);
           if (result.success) {
-            const countMsg = result.count > 0
-              ? result.message
-              : 'No paragraphs matched auto-format rules.';
-            showAlert(countMsg, 'success', 4000);
+            const msg = result.count > 0 ? result.message : 'No paragraphs matched auto-format rules.';
+            showAlert(msg, 'success', 4000);
             setTimeout(refreshStats, 500);
           } else {
             showAlert(result.message, 'error', 3000);
@@ -497,16 +523,47 @@
         .formatEntireDocument();
     });
 
-    /**
-     * Handles "Refresh Stats" button click.
-     */
     document.getElementById('refreshStats').addEventListener('click', refreshStats);
 
-    /**
-     * Initialize the sidebar on load.
-     */
+    document.getElementById('addRule').addEventListener('click', function() {
+      const character = document.getElementById('ruleCharacter').value;
+      const heading = document.getElementById('ruleHeading').value;
+      if (!character) {
+        showAlert('Please enter a character', 'error', 3000);
+        return;
+      }
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showAlert('Rule added!', 'success', 2000);
+            document.getElementById('ruleCharacter').value = '';
+            loadRules();
+          } else {
+            showAlert(result.message, 'error', 3000);
+          }
+        })
+        .withFailureHandler(function(error) {
+          showAlert('Error: ' + error, 'error');
+        })
+        .addFormattingRule(character, google.script.run.getHeadingEnum(heading));
+    });
+
+    document.getElementById('periodicToggle').addEventListener('change', function() {
+      google.script.run
+        .withSuccessHandler(function() {
+          showAlert(this.checked ? 'Auto-formatting enabled' : 'Auto-formatting disabled', 'success', 2000);
+        }.bind(this))
+        .withFailureHandler(function(error) {
+          showAlert('Error: ' + error, 'error');
+          this.checked = !this.checked;
+        }.bind(this))
+        .setPeriodicFormattingEnabled(this.checked);
+    });
+
     document.addEventListener('DOMContentLoaded', function() {
       refreshStats();
+      loadRules();
+      loadPeriodicStatus();
     });
   </script>
 </body>

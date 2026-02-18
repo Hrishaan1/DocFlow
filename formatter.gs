@@ -68,22 +68,31 @@ function formatEntireDocument() {
   const doc = DocumentApp.getActiveDocument();
   const body = doc.getBody();
   let formattedCount = 0;
+  const rules = getFormattingRules();
+  
   for (let i = 0; i < body.getNumChildren(); i++) {
     const child = body.getChild(i);
     if (child.getType() === DocumentApp.ElementType.PARAGRAPH || child.getType() === DocumentApp.ElementType.LIST_ITEM) {
       const paragraph = child.asParagraph();
       const text = paragraph.getText().trim();
+      
       if (text === '') {
         continue;
       }
-      if (text.charAt(text.length - 1) === ':' && text.length < 80) {
-        paragraph.setHeading(DocumentApp.ParagraphHeading.HEADING3);
-        formattedCount++;
+      
+      for (let r = 0; r < rules.length; r++) {
+        const rule = rules[r];
+        if (text.charAt(text.length - 1) === rule.endsWith) {
+          paragraph.setHeading(rule.headingLevel);
+          formattedCount++;
+          break;
+        }
       }
     }
   }
+  
   const message = 'Applied formatting rules to ' + formattedCount + ' paragraph(s)';
-  return {success: true, message: message, count: formattedCount};
+  return { success: true, message: message, count: formattedCount };
 }
 
 function clearHeadingFormatting() {
